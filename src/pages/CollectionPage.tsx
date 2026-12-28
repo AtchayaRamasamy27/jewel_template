@@ -1,49 +1,52 @@
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { ProductCard } from "../components/ProductCard";
+import { CollectionFigure, wornPieces } from "../components/CollectionFigure";
+import { CollectionWalk } from "../components/CollectionWalk";
+import { PieceBrowser } from "../components/PieceBrowser";
 import { ProductDialog } from "../components/ProductDialog";
-import { findCollection, imageProps, products, site } from "../lib/content";
+import { coverImage, piecesOf } from "../lib/content";
+import { useShop } from "../lib/store";
 import { NotFoundPage } from "./NotFoundPage";
 
+/** Keyed by collection, so the type filter resets when you switch. */
 export function CollectionPage() {
   const { id } = useParams();
+  return <CollectionView key={id} id={id} />;
+}
+
+function CollectionView({ id }: { id?: string }) {
+  const { site, collections, products } = useShop();
   const [params, setParams] = useSearchParams();
+  // Someone who asked their device for less motion gets a still picture instead.
+  const [calm] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [type, setType] = useState<string | null>(null);
-  const collection = findCollection(id);
+  const collection = collections.find((c) => c.id === id);
 
   useEffect(() => {
     if (collection) document.title = `${collection.label} | ${site.name}`;
-  }, [collection]);
+  }, [collection, site.name]);
 
   if (!collection) return <NotFoundPage />;
 
-  const pieces = products.filter((p) => p.collection === collection.id);
-  const types = [...new Set(pieces.map((p) => p.type))];
-  const visible = type ? pieces.filter((p) => p.type === type) : pieces;
+  const pieces = piecesOf(collection, products);
+  const worn = wornPieces(collection, pieces);
   const open = pieces.find((p) => p.id === params.get("piece"));
 
   return (
     <>
-      <section className="collection-hero">
-        <img {...imageProps(collection.cover, "100vw")} alt="" className="jewel" />
-        <h1 className="font-display text-6xl text-accent sm:text-7xl md:text-8xl">{collection.label}</h1>
+      {worn.length > 0 ? (
+        <CollectionFigure collection={collection} worn={worn} still={calm} />
+      ) : collection.walk && !calm && pieces.length > 0 ? (
+        <CollectionWalk collection={collection} pieces={pieces} />
+      ) : (
+      <section className="velvet collection-hero">
+        <img {...coverImage(collection, "100vw")} alt="" className="jewel" />
+        <h1 className="font-display title-large text-accent">{collection.label}</h1>
       </section>
-
-      <div className="mx-auto max-w-6xl px-5">
-        {types.length > 1 && (
-          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by type">
-            {[null, ...types].map((t) => (
-              <button key={t ?? "all"} type="button" className="chip" aria-pressed={type === t} onClick={() => setType(t)}>
-                {t ?? "All"}
-              </button>
-            ))}
-          </div>
-        )}
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-6">
-          {visible.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
+      )}
+      <div id="pieces" className="shell scroll-mt-28 pt-8">
+        <PieceBrowser pieces={pieces} type={type} onTypeChange={setType} />
       </div>
-
       {open && (
         <ProductDialog key={open.id} product={open} onClose={() => setParams({}, { replace: true, preventScrollReset: true })} />
       )}

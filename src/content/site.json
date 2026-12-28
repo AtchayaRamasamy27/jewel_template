@@ -7,5 +7,23 @@
   "email": "hello@example.com",
   "instagram": "https://www.instagram.com/",
   "address": "12 Temple Street, Your City",
-  "hours": "Mon to Sat, 10 am to 8 pm"
+  "hours": "Mon to Sat, 10 am to 8 pm",
+  "featured": [
+    "ruby-bangles",
+    "peacock-jhumka",
+    "cushion-ring",
+    "heirloom-drop",
+    "cluster-hoops"
+  ],
+  "spotlight": {
+    "title": "The wedding edit",
+    "text": "Layered malas, chokers and kadas for the big day.",
+    "piece": "layered-mala"
+  },
+  "promises": [
+    "BIS hallmarked gold",
+    "Certified diamonds",
+    "Lifetime exchange"
+  ],
+  "showCustomise": true
 }

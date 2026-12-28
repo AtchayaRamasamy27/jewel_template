@@ -1,21 +1,24 @@
 import { Link } from "react-router-dom";
-import { colorVars, findCollection, formatPrice, imageProps, type Product } from "../lib/content";
+import { colorVars, formatPrice, pieceImage, type Product } from "../lib/content";
+import { useShop } from "../lib/store";
+import { useTheme } from "../lib/theme";
 import { Reveal } from "./Reveal";
 
 /** Links to /collections/gold?piece=id, so every piece has a shareable URL. */
 export function ProductCard({ product }: { product: Product }) {
-  const collection = findCollection(product.collection);
+  const { mode } = useTheme();
+  const collection = useShop().collections.find((c) => c.id === product.collection);
   return (
     <Reveal>
       <Link
         to={`/collections/${product.collection}?piece=${product.id}`}
         preventScrollReset
         className="group block"
-        style={collection && colorVars(collection)}
+        style={collection && colorVars(collection, mode)}
       >
-        <span className="tray block">
+        <span className="velvet tray block">
           <img
-            {...imageProps(product.photo, "(min-width: 1024px) 350px, 48vw")}
+            {...pieceImage(product, "(min-width: 1024px) 560px, 90vw")}
             alt={product.name}
             loading="lazy"
             className="jewel"

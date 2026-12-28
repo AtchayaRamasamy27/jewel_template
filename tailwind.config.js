@@ -9,7 +9,7 @@ export default {
         accent: "var(--accent)",
         ink: "var(--ink)",
         muted: "color-mix(in srgb, var(--ink) 74%, transparent)",
-        line: "var(--line)",
+        line: "color-mix(in srgb, var(--accent) 30%, transparent)",
       },
       fontFamily: {
         display: ["Marcellus", "Georgia", "serif"],

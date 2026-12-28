@@ -2,25 +2,31 @@
   {
     "id": "gold",
     "label": "Gold",
+    "figure": "bride",
+    "walk": "hall",
     "cover": "temple-necklace.jpg",
-    "colors": { "bg": "#1f1303", "glow": "#74490a", "accent": "#f3c65f", "ink": "#fff6e3" }
+    "dark": { "bg": "#120503", "glow": "#56200f", "accent": "#f5c55a", "ink": "#fff6e3" },
+    "light": { "bg": "#fffaf0", "glow": "#fbeccb", "accent": "#7d4f00", "ink": "#241503" }
   },
   {
     "id": "diamond",
     "label": "Diamond",
     "cover": "pear-pendant.jpg",
-    "colors": { "bg": "#050d22", "glow": "#1d4289", "accent": "#cfe3ff", "ink": "#f3f7ff" }
+    "dark": { "bg": "#030817", "glow": "#12316f", "accent": "#cfe3ff", "ink": "#f3f7ff" },
+    "light": { "bg": "#f8fbff", "glow": "#dbe8fc", "accent": "#1a4596", "ink": "#081329" }
   },
   {
     "id": "silver",
     "label": "Silver",
     "cover": "chandbali-silver.jpg",
-    "colors": { "bg": "#14171b", "glow": "#505a66", "accent": "#e1e7ec", "ink": "#f7f9fa" }
+    "dark": { "bg": "#090b0d", "glow": "#29313a", "accent": "#e4eaef", "ink": "#f7f9fa" },
+    "light": { "bg": "#fafbfc", "glow": "#e2e7ec", "accent": "#3d4854", "ink": "#111519" }
   },
   {
     "id": "antique",
     "label": "Antique",
     "cover": "kundan-choker.jpg",
-    "colors": { "bg": "#1e0508", "glow": "#741623", "accent": "#e6ad62", "ink": "#fdf1e4" }
+    "dark": { "bg": "#110304", "glow": "#560f1b", "accent": "#e9b168", "ink": "#fdf1e4" },
+    "light": { "bg": "#fffaf3", "glow": "#f8e5cf", "accent": "#8c1f2d", "ink": "#26070b" }
   }
 ]

@@ -1,5 +1,50 @@
 [
   {
+    "id": "bridal-matha-patti",
+    "name": "Rani Matha Patti",
+    "collection": "gold",
+    "type": "Headpieces",
+    "price": 168000,
+    "photo": "bridal-matha-patti.jpg",
+    "description": "Kundan crescent with pearl strands"
+  },
+  {
+    "id": "bridal-nath",
+    "name": "Kundan Nath",
+    "collection": "gold",
+    "type": "Nose Rings",
+    "price": 42000,
+    "photo": "bridal-nath.jpg",
+    "description": "Hoop with flower and pearl chain"
+  },
+  {
+    "id": "bridal-jhumka",
+    "name": "Long Jhumka",
+    "collection": "gold",
+    "type": "Earrings",
+    "price": 94000,
+    "photo": "bridal-jhumka.jpg",
+    "description": "Layered chains, domed pearl drop"
+  },
+  {
+    "id": "bridal-choker",
+    "name": "Kundan Collar",
+    "collection": "gold",
+    "type": "Necklaces",
+    "price": 386000,
+    "photo": "bridal-choker.jpg",
+    "description": "Wide collar, fanned pearl drops"
+  },
+  {
+    "id": "bridal-haram",
+    "name": "Bridal Haram",
+    "collection": "gold",
+    "type": "Necklaces",
+    "price": 452000,
+    "photo": "bridal-haram.jpg",
+    "description": "Full-length, kundan and pearl"
+  },
+  {
     "id": "temple-necklace",
     "name": "Temple Necklace",
     "collection": "gold",
@@ -15,7 +60,8 @@
     "type": "Earrings",
     "price": 86000,
     "photo": "peacock-jhumka.jpg",
-    "description": "Hand-carved mayil motif"
+    "description": "Hand-carved mayil motif",
+    "frame": { "x": 0.5, "y": 0.48, "size": 0.75 }
   },
   {
     "id": "lakshmi-haram",
@@ -24,7 +70,8 @@
     "type": "Necklaces",
     "price": 312000,
     "photo": "lakshmi-haram.jpg",
-    "description": "Long chain, domed pendant"
+    "description": "Long chain, domed pendant",
+    "frame": { "x": 0.55, "y": 0.6, "size": 0.75 }
   },
   {
     "id": "mango-necklace",
@@ -42,7 +89,8 @@
     "type": "Bangles",
     "price": 124000,
     "photo": "woven-bangle.jpg",
-    "description": "Diamond-cut lattice"
+    "description": "Diamond-cut lattice",
+    "frame": { "x": 0.46, "y": 0.49, "size": 0.8 }
   },
   {
     "id": "twist-bangles",
@@ -51,7 +99,8 @@
     "type": "Bangles",
     "price": 156000,
     "photo": "twist-bangles.jpg",
-    "description": "Set of rope-twist bangles"
+    "description": "Set of rope-twist bangles",
+    "frame": { "x": 0.35, "y": 0.5, "size": 1 }
   },
   {
     "id": "pear-pendant",
@@ -60,7 +109,8 @@
     "type": "Necklaces",
     "price": 185000,
     "photo": "pear-pendant.jpg",
-    "description": "Pear-cut centre, double halo"
+    "description": "Pear-cut centre, double halo",
+    "frame": { "x": 0.57, "y": 0.5, "size": 0.8 }
   },
   {
     "id": "halo-studs",
@@ -69,7 +119,8 @@
     "type": "Earrings",
     "price": 142000,
     "photo": "halo-studs.jpg",
-    "description": "Round brilliants"
+    "description": "Round brilliants",
+    "frame": { "x": 0.54, "y": 0.5, "size": 0.85 }
   },
   {
     "id": "cushion-ring",
@@ -78,7 +129,8 @@
     "type": "Rings",
     "price": 220000,
     "photo": "cushion-ring.jpg",
-    "description": "Cushion halo, split band"
+    "description": "Cushion halo, split band",
+    "frame": { "x": 0.535, "y": 0.53, "size": 0.42 }
   },
   {
     "id": "leaf-earrings",
@@ -87,7 +139,8 @@
     "type": "Earrings",
     "price": 168000,
     "photo": "leaf-earrings.jpg",
-    "description": "Marquise-cut wreath"
+    "description": "Marquise-cut wreath",
+    "frame": { "x": 0.5, "y": 0.52, "size": 0.8 }
   },
   {
     "id": "emerald-collar",
@@ -96,7 +149,8 @@
     "type": "Necklaces",
     "price": 540000,
     "photo": "emerald-collar.jpg",
-    "description": "Diamonds with emerald drops"
+    "description": "Diamonds with emerald drops",
+    "frame": { "x": 0.49, "y": 0.38, "size": 0.75 }
   },
   {
     "id": "heirloom-drop",
@@ -105,7 +159,8 @@
     "type": "Necklaces",
     "price": null,
     "photo": "heirloom-drop.jpg",
-    "description": "One of a kind"
+    "description": "One of a kind",
+    "frame": { "x": 0.5, "y": 0.66, "size": 1 }
   },
   {
     "id": "chandbali-silver",
@@ -114,7 +169,8 @@
     "type": "Earrings",
     "price": 6800,
     "photo": "chandbali-silver.jpg",
-    "description": "Filigree crescents"
+    "description": "Filigree crescents",
+    "frame": { "x": 0.47, "y": 0.42, "size": 0.8 }
   },
   {
     "id": "cluster-hoops",
@@ -123,7 +179,8 @@
     "type": "Earrings",
     "price": 5400,
     "photo": "cluster-hoops.jpg",
-    "description": "Clustered silver beads"
+    "description": "Clustered silver beads",
+    "frame": { "x": 0.435, "y": 0.47, "size": 0.62 }
   },
   {
     "id": "beaded-rings",
@@ -132,7 +189,8 @@
     "type": "Rings",
     "price": 3200,
     "photo": "beaded-rings.jpg",
-    "description": "Oxidised stacking set"
+    "description": "Oxidised stacking set",
+    "frame": { "x": 0.45, "y": 0.6, "size": 0.8 }
   },
   {
     "id": "twin-bands",
@@ -141,7 +199,28 @@
     "type": "Rings",
     "price": 4500,
     "photo": "twin-bands.jpg",
-    "description": "Plain polished pair"
+    "description": "Plain polished pair",
+    "frame": { "x": 0.49, "y": 0.47, "size": 0.5 }
+  },
+  {
+    "id": "turquoise-tribal",
+    "name": "Turquoise Haar",
+    "collection": "silver",
+    "type": "Necklaces",
+    "price": 18500,
+    "photo": "turquoise-tribal.jpg",
+    "description": "Oxidised silver, tribal work",
+    "frame": { "x": 0.42, "y": 0.36, "size": 1 }
+  },
+  {
+    "id": "tribal-pendants",
+    "name": "Moonstone Drops",
+    "collection": "silver",
+    "type": "Earrings",
+    "price": 7900,
+    "photo": "tribal-pendants.jpg",
+    "description": "Moonstone and blue cabochons",
+    "frame": { "x": 0.6, "y": 0.5, "size": 1 }
   },
   {
     "id": "kundan-choker",
@@ -150,7 +229,8 @@
     "type": "Necklaces",
     "price": 275000,
     "photo": "kundan-choker.jpg",
-    "description": "Polki, ruby and pearl"
+    "description": "Polki, ruby and pearl",
+    "frame": { "x": 0.4, "y": 0.5, "size": 1 }
   },
   {
     "id": "bridal-set",
@@ -159,7 +239,8 @@
     "type": "Necklaces",
     "price": 420000,
     "photo": "bridal-set.jpg",
-    "description": "Necklace with chandbali"
+    "description": "Necklace with chandbali",
+    "frame": { "x": 0.33, "y": 0.5, "size": 1 }
   },
   {
     "id": "ruby-bangles",
@@ -195,6 +276,7 @@
     "type": "Necklaces",
     "price": 238000,
     "photo": "layered-mala.jpg",
-    "description": "Three strands, floral clasps"
+    "description": "Three strands, floral clasps",
+    "frame": { "x": 0.46, "y": 0.5, "size": 1 }
   }
 ]

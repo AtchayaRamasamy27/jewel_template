@@ -4,117 +4,343 @@
 
 /* Colour values live in src/content/collections.json, not here.
    Registering them as colours lets the browser fade the whole site between them. */
-@property --bg { syntax: "<color>"; inherits: true; initial-value: #1e0508; }
-@property --glow { syntax: "<color>"; inherits: true; initial-value: #741623; }
-@property --accent { syntax: "<color>"; inherits: true; initial-value: #e6ad62; }
+@property --bg { syntax: "<color>"; inherits: true; initial-value: #110304; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #560f1b; }
+@property --accent { syntax: "<color>"; inherits: true; initial-value: #e9b168; }
 @property --ink { syntax: "<color>"; inherits: true; initial-value: #fdf1e4; }
+@property --v-bg { syntax: "<color>"; inherits: true; initial-value: #110304; }
+@property --v-glow { syntax: "<color>"; inherits: true; initial-value: #560f1b; }
+@property --v-accent { syntax: "<color>"; inherits: true; initial-value: #e9b168; }
+@property --v-ink { syntax: "<color>"; inherits: true; initial-value: #fdf1e4; }
 
 @layer base {
+  /* Global sizing. Everything scales from these, so spacing is changed here only. */
+  :root {
+    --shell: 72rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --gap: clamp(0.875rem, 2vw, 1.75rem);
+    --row-gap: clamp(1.75rem, 4vw, 3rem);
+    --section: clamp(3.5rem, 8vw, 7rem);
+  }
+  @media (min-width: 1700px) {
+    :root { --shell: 90rem; }
+  }
+
   html {
     color-scheme: dark;
     background: var(--bg);
-    transition: --bg 0.8s ease, --glow 0.8s ease, --accent 0.8s ease, --ink 0.8s ease;
+    transition: --bg 0.8s ease, --glow 0.8s ease, --accent 0.8s ease, --ink 0.8s ease,
+      --v-bg 0.8s ease, --v-glow 0.8s ease, --v-accent 0.8s ease;
   }
+  html[data-mode="light"] { color-scheme: light; }
+  /* Only until React sets the real palette. */
+  html[data-mode="light"]:not([style]) { --bg: #fffaf3; }
+
   body { @apply font-body text-ink antialiased; }
   h1, h2 { text-wrap: balance; }
-  :root { --line: color-mix(in srgb, var(--accent) 28%, transparent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }
 
 @layer components {
+  /* Layout */
+  .shell { width: min(100% - 2 * var(--gutter), var(--shell)); margin-inline: auto; }
+  .section { padding-top: var(--section); }
+  .heading { @apply font-display; font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem); }
+  .window-row, .piece-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--row-gap) var(--gap);
+  }
+  @media (min-width: 720px) { .piece-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  /* Four across also on phones held sideways, where two would be far too tall. */
+  @media (min-width: 900px), (min-width: 560px) and (max-height: 480px) {
+    .window-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .title { font-size: clamp(2.125rem, 1.4rem + 3.2vw, 4rem); }
+  .title-large { font-size: clamp(3rem, 1.8rem + 6vw, 6.5rem); line-height: 1.1; }
+
   .backdrop {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(ellipse 90% 75% at 50% 20%, var(--glow), var(--bg) 100%);
+    background: radial-gradient(ellipse 85% 75% at 50% 30%, color-mix(in srgb, var(--glow) 65%, var(--bg)), var(--bg) 100%);
   }
   .site-header {
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
-    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 97%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+    view-transition-name: header;
   }
-  .skip-link {
-    @apply fixed left-4 top-0 z-50 -translate-y-full bg-accent px-4 py-2 text-bg focus:translate-y-4;
-  }
+
+  /* Controls */
+  .skip-link { @apply fixed left-4 top-0 z-50 -translate-y-full bg-accent px-4 py-2 text-bg focus:translate-y-4; }
   .nav-link { @apply border-b-2 border-transparent px-2 py-2 text-muted hover:text-ink; }
   .nav-link.active { @apply border-accent text-accent; }
   .text-link { @apply inline-block py-1 text-muted underline-offset-4 hover:text-accent hover:underline; }
   .button { @apply inline-block rounded-full bg-accent px-7 py-3 text-center text-bg hover:brightness-110; }
   .chip { @apply rounded-full border border-line px-5 py-2 text-muted hover:text-ink; }
   .chip[aria-pressed="true"] { @apply border-accent bg-accent text-bg; }
+  .icon-button { @apply grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink hover:text-accent; }
 
-  /* The glow: a lit surface, with the photo's black background screened away. */
-  .tray, .arch-inner {
+  /* Velvet: the dark, lit surface behind every jewel, in light mode too.
+     Photos are shot on black, and "screen" turns that black into the velvet colour. */
+  .velvet {
+    --bg: var(--v-bg);
+    --glow: var(--v-glow);
+    --accent: var(--v-accent);
+    --ink: var(--v-ink);
+    color: var(--ink);
+  }
+  .tray {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 50%, var(--glow), var(--bg) 85%);
+    background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--glow) 55%, var(--bg)), var(--bg) 80%);
   }
   .jewel {
     width: 100%;
     height: 100%;
     object-fit: cover;
     mix-blend-mode: screen;
+    /* Pushes a photo's dark greys back to black, so "screen" does not leave a milky haze. */
+    filter: contrast(1.2) saturate(1.1);
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.9s ease;
   }
-  .tray { aspect-ratio: 4 / 5; border-radius: 4px; }
-  .tray-large { aspect-ratio: auto; height: min(52vh, 420px); border-radius: 0; }
-  .group:hover .jewel, .group:focus-visible .jewel { transform: scale(1.05); filter: brightness(1.15); }
+  .tray { aspect-ratio: 1; border-radius: 4px; }
+  .group:hover .jewel, .group:focus-visible .jewel { transform: scale(1.05); filter: contrast(1.2) saturate(1.1) brightness(1.12); }
 
-  .arch-link { filter: drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 22%, transparent)); transition: filter 0.6s ease; }
-  .arch-link:hover { filter: drop-shadow(0 0 34px color-mix(in srgb, var(--accent) 50%, transparent)); }
-  .arch { clip-path: url(#arch); background: var(--accent); padding: 2px; }
-  .arch-inner { clip-path: url(#arch); aspect-ratio: 5 / 8; }
+  .window { aspect-ratio: 4 / 5; box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 34px color-mix(in srgb, var(--accent) 16%, transparent); }
 
   .collection-hero {
     position: relative;
+    isolation: isolate;
     display: grid;
     place-items: end center;
-    height: min(68vh, 640px);
-    margin-bottom: 2.5rem;
+    height: clamp(17rem, 66svh, 48rem);
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
     overflow: hidden;
+    background: radial-gradient(ellipse 70% 90% at 50% 40%, color-mix(in srgb, var(--glow) 70%, var(--bg)), var(--bg) 100%);
   }
-  .collection-hero .jewel {
+  .collection-hero .jewel { position: absolute; inset: 0; mask-image: linear-gradient(#000 45%, transparent 95%); }
+  .collection-hero h1 { position: relative; text-shadow: 0 2px 30px var(--bg); }
+  /* On a dark page the banner melts into it. On a light page it keeps a clean edge. */
+  html[data-mode="dark"] .collection-hero {
+    margin-bottom: 0;
+    padding-bottom: 5rem;
+    mask-image: linear-gradient(to top, transparent, #000 5rem);
+  }
+
+  /* Home page */
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(calc(100svh - 4.25rem), 60rem);
+    overflow: hidden;
+    background: radial-gradient(ellipse 60% 80% at 60% 40%, color-mix(in srgb, var(--glow) 75%, var(--bg)), var(--bg) 100%);
+  }
+  .home-hero .jewel {
     position: absolute;
     inset: 0;
-    mask-image: linear-gradient(#000 45%, transparent 95%);
-    animation: settle 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    height: 72%;
+    mask-image: linear-gradient(#000 55%, transparent);
+    animation: appear 0.9s ease both;
   }
-  .collection-hero h1 { position: relative; text-shadow: 0 2px 30px var(--bg); }
+  .home-hero-text { position: relative; padding-top: 45svh; }
+  .home-hero-text h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5.25rem); line-height: 1.1; }
+  .hero-tabs { display: flex; margin-top: clamp(2rem, 6vh, 4rem); border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); overflow-x: auto; }
+  .hero-tab {
+    @apply font-display text-muted hover:text-ink;
+    flex: 1;
+    padding: 1.1rem 0.5rem 1.25rem;
+    font-size: clamp(1rem, 0.8rem + 0.8vw, 1.5rem);
+    border-top: 3px solid transparent;
+    margin-top: -1px;
+  }
+  .hero-tab[aria-pressed="true"] { @apply border-accent text-accent; }
+  .hero-tab:focus-visible { outline-offset: -4px; }
+  @media (min-width: 900px), (orientation: landscape) {
+    .home-hero .jewel {
+      inset: 0 0 0 auto;
+      width: 68%;
+      height: 100%;
+      mask-image: linear-gradient(to right, transparent, #000 32%), linear-gradient(#000 60%, transparent 98%);
+      mask-composite: intersect;
+    }
+    .home-hero-text { padding-top: 3rem; }
+  }
 
+  .promises {
+    @apply text-muted;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem clamp(1.5rem, 6vw, 5rem);
+    padding-top: 2rem;
+  }
+
+  .window-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--row-gap) var(--gap); }
+  .window-grid > :first-child { grid-column: span 2; }
+  @media (min-width: 900px) {
+    .window-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .window-grid > :first-child { grid-row: span 2; }
+  }
+
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: clamp(24rem, 70svh, 44rem);
+    margin-top: var(--section);
+    overflow: hidden;
+    background: radial-gradient(ellipse 60% 90% at 70% 50%, color-mix(in srgb, var(--glow) 60%, var(--bg)), var(--bg) 100%);
+  }
+  .spotlight .jewel { position: absolute; inset: 0 0 0 auto; width: 62%; mask-image: linear-gradient(to right, transparent, #000 50%); }
+  .spotlight .shell { position: relative; }
+  @media (max-width: 700px) {
+    .spotlight { align-items: flex-end; min-height: 36rem; padding-bottom: 2.5rem; }
+    .spotlight .jewel { inset: 0; width: 100%; height: 66%; mask-image: linear-gradient(#000 55%, transparent); }
+  }
+
+  .type-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--row-gap) clamp(1.25rem, 5vw, 4rem); }
+  .type-link { width: clamp(8rem, 18vw, 13rem); text-align: center; }
+  .type-photo { border-radius: 50%; box-shadow: 0 0 0 1px var(--accent), 0 0 0 7px transparent, 0 0 0 8px color-mix(in srgb, var(--accent) 40%, transparent); }
+
+  /* Customise page */
+  .customise-link { @apply px-2 py-2 text-muted underline-offset-4 hover:text-accent hover:underline; }
+  .button-quiet { @apply inline-block rounded-full border border-line px-7 py-3 hover:border-accent hover:text-accent; }
+  .input { @apply w-full rounded border border-line bg-transparent px-3 py-2 text-ink; min-height: 2.75rem; }
+  .input option { background: var(--bg); color: var(--ink); }
+  .swatch { @apply h-11 w-14 cursor-pointer rounded border border-line bg-transparent p-1; }
+
+  /* Walking through a collection. CollectionWalk.tsx moves the pieces of the scene. */
+  .walk { position: relative; background: var(--bg); }
+  .walk-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: var(--bg); }
+  .walk-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: transform; }
+  .walk-shade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, var(--bg), transparent 38%),
+      radial-gradient(ellipse 75% 75% at 50% 48%, transparent 30%, color-mix(in srgb, var(--bg) 80%, transparent) 100%);
+  }
+  /* Every sprite is placed from the vanishing point, the centre of the stage. */
+  .sprite { position: absolute; left: 50%; top: 50%; transform-origin: 0 0; opacity: 0; will-change: transform, opacity; }
+  .sprite > * { position: absolute; }
+  .sprite:not(.walk-jewel) { pointer-events: none; }
+  .walk-pillar { max-width: none; }
+  .walk-lamp img { max-width: none; }
+  .walk-glow { border-radius: 50%; background: radial-gradient(circle, rgb(255 176 84 / 0.55), rgb(255 120 40 / 0.16) 38%, transparent 68%); animation: flicker 3.2s ease-in-out infinite; }
+  .walk-pool { border-radius: 50%; background: radial-gradient(closest-side, rgb(255 160 80 / 0.42), transparent); }
+  .walk-jewel { display: block; pointer-events: none; }
+  .walk-jewel.is-near { pointer-events: auto; }
+  .walk-jewel img { width: 100%; height: 100%; object-fit: contain; filter: contrast(1.08) drop-shadow(0 18px 22px rgb(0 0 0 / 0.55)); }
+  /* An uploaded photo has not been cut out yet, so its edges are softened instead. */
+  .walk-jewel img.uncut { object-fit: cover; mask-image: radial-gradient(closest-side, #000 60%, transparent); }
+  .walk-halo { inset: -22%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 178 96 / 0.34), transparent); }
+  .walk-title, .walk-caption { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; text-shadow: 0 2px 24px var(--bg), 0 0 6px var(--bg); }
+  .walk-title { top: 22%; }
+  .walk-caption { bottom: clamp(3.5rem, 9svh, 6rem); padding-inline: var(--gutter); opacity: 0; }
+  @media (min-width: 900px) {
+    .walk-caption { bottom: auto; top: 50%; width: 26rem; max-width: 34vw; translate: 0 -50%; text-align: left; }
+    .walk-caption.on-right { left: auto; right: max(var(--gutter), 9vw); }
+    .walk-caption.on-left { right: auto; left: max(var(--gutter), 9vw); text-align: right; }
+  }
+  .walk-skip { position: absolute; right: var(--gutter); bottom: 1.25rem; z-index: 60; }
+  .walk-progress { position: absolute; left: 0; bottom: 0; z-index: 60; width: 100%; height: 3px; transform-origin: left; background: var(--accent); }
+
+  /* A figure wearing the collection. CollectionFigure.tsx moves the camera and lights the jewels.
+     The stage has the exact background of the picture, so its edges cannot be seen. */
+  .figure { position: relative; background: #07080b; }
+  .figure-stage { position: sticky; top: 0; height: 100svh; overflow: clip; isolation: isolate; }
+  .figure-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .figure-picture { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; will-change: transform, opacity; }
+  .figure-jewel { position: absolute; pointer-events: none; }
+  .figure-jewel span { position: absolute; }
+  .figure-jewel.is-lit span { pointer-events: auto; }
+  .figure-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, #07080b 4%, rgb(7 8 11 / 0.72) 16%, transparent 40%); }
+  .figure-title, .figure-hint { position: absolute; left: 0; right: 0; bottom: 4.5rem; padding-inline: var(--gutter); text-align: center; pointer-events: none; text-shadow: 0 2px 24px #07080b; }
+  .figure-hint { @apply font-display text-2xl; opacity: 0; }
+  .figure .walk-caption { text-shadow: 0 2px 24px #07080b, 0 0 6px #07080b; }
+  @media (min-width: 900px), (min-width: 560px) and (orientation: landscape) {
+    .figure .walk-caption { bottom: auto; top: 50%; width: 26rem; max-width: 30vw; padding: 0; translate: 0 -50%; }
+    .figure .walk-caption.on-right { left: auto; right: max(var(--gutter), 9vw); text-align: left; }
+    .figure .walk-caption.on-left { right: auto; left: max(var(--gutter), 9vw); text-align: right; }
+    .figure-shade { background: linear-gradient(to top, #07080b, transparent 18%); }
+    .figure-title, .figure-hint { right: auto; bottom: auto; top: 50%; left: max(var(--gutter), 7vw); translate: 0 -50%; text-align: left; }
+    .figure-hint { font-size: 2.25rem; }
+  }
+
+  /* Product pop-up */
   .piece-dialog {
-    width: min(940px, calc(100vw - 2rem));
+    width: min(58rem, 100vw - 2rem);
     max-height: calc(100dvh - 2rem);
     margin: auto;
     padding: 0;
     overflow: auto;
-    border: 1px solid var(--line);
+    border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
     border-radius: 6px;
     background: var(--bg);
     color: var(--ink);
     animation: rise 0.4s ease both;
   }
   .piece-dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+  .piece-layout { display: grid; }
+  @media (min-width: 640px) {
+    .piece-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  }
   .dialog-close {
-    @apply absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-full text-ink hover:text-accent;
-    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
   }
 
-  /* Not on <main> itself: that would cut the hero photo off from the backdrop it blends with. */
-  .page-enter > :not(.collection-hero), .collection-hero h1 { animation: fade 0.6s ease both; }
+  .viewer {
+    --x: 50%;
+    --y: 40%;
+    display: block;
+    width: 100%;
+    max-height: calc(100dvh - 2rem);
+    border-radius: 0;
+    cursor: zoom-in;
+    touch-action: pan-y;
+  }
+  .viewer:focus-visible { outline-offset: -4px; }
+  .viewer .jewel { transform-origin: var(--x) var(--y); transition: transform 0.45s ease; }
+  .viewer[aria-pressed="true"] { cursor: zoom-out; touch-action: none; }
+  .viewer[aria-pressed="true"] .jewel { transform: scale(2.4); }
+  /* Colour-dodge brightens metal and stones but leaves the dark background dark. */
+  .lamp {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mix-blend-mode: color-dodge;
+    background: radial-gradient(circle 13rem at var(--x) var(--y), rgb(255 255 255 / 0.28), transparent);
+  }
+  .zoom-hint { position: absolute; left: 1rem; bottom: 1rem; pointer-events: none; }
+
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
   .reveal.is-visible { opacity: 1; transform: none; }
 }
 
-@media (min-width: 768px) {
-  .tray-large { height: auto; min-height: 520px; }
-  .tray-large .jewel { position: absolute; inset: 0; }
-}
+/* Entering a collection: the page goes dark while the chosen jewel stays lit, drifts closer, then dissolves. */
+::view-transition-old(root) { animation: leave 0.5s ease both; }
+::view-transition-new(root) { animation: arrive 0.7s 0.25s ease both; }
+::view-transition-old(chosen-jewel) { animation: approach 0.95s ease-in both; }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes approach { 45% { opacity: 1; } to { opacity: 0; transform: scale(1.35); } }
 
-@keyframes fade { from { opacity: 0; } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 35% { opacity: 0.82; } 60% { opacity: 0.95; } 80% { opacity: 0.78; } }
+@keyframes appear { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes settle { from { opacity: 0; transform: scale(1.06); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .reveal { opacity: 1; transform: none; }
 }

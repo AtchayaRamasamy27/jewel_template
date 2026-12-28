@@ -5,8 +5,16 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Gold, diamond, silver and antique Indian jewellery." />
-    <meta name="theme-color" content="#1e0508" />
+    <meta name="theme-color" content="#110304" />
     <title>XYZ Jewellers</title>
+    <script>
+      // Runs before the first paint, so a saved light mode never flashes dark.
+      (function () {
+        var mode;
+        try { mode = localStorage.getItem("mode"); } catch (e) {}
+        document.documentElement.dataset.mode = mode === "light" ? "light" : "dark";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

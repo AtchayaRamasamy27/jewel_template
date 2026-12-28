@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "content": "node scripts/prepare-content.mjs",
     "predev": "npm run content",
-    "prebuild": "npm run content"
+    "prebuild": "npm run content",
+    "import": "node scripts/import-shop.mjs",
+    "postimport": "npm run content"
   },
   "dependencies": {
     "@fontsource/marcellus": "^6.0.0",
