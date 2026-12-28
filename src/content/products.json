@@ -1,0 +1,200 @@
+[
+  {
+    "id": "temple-necklace",
+    "name": "Temple Necklace",
+    "collection": "gold",
+    "type": "Necklaces",
+    "price": 245000,
+    "photo": "temple-necklace.jpg",
+    "description": "22k beadwork with ruby drops"
+  },
+  {
+    "id": "peacock-jhumka",
+    "name": "Peacock Jhumka",
+    "collection": "gold",
+    "type": "Earrings",
+    "price": 86000,
+    "photo": "peacock-jhumka.jpg",
+    "description": "Hand-carved mayil motif"
+  },
+  {
+    "id": "lakshmi-haram",
+    "name": "Rani Haram",
+    "collection": "gold",
+    "type": "Necklaces",
+    "price": 312000,
+    "photo": "lakshmi-haram.jpg",
+    "description": "Long chain, domed pendant"
+  },
+  {
+    "id": "mango-necklace",
+    "name": "Mango Mala",
+    "collection": "gold",
+    "type": "Necklaces",
+    "price": 198000,
+    "photo": "mango-necklace.jpg",
+    "description": "Classic manga malai"
+  },
+  {
+    "id": "woven-bangle",
+    "name": "Woven Kada",
+    "collection": "gold",
+    "type": "Bangles",
+    "price": 124000,
+    "photo": "woven-bangle.jpg",
+    "description": "Diamond-cut lattice"
+  },
+  {
+    "id": "twist-bangles",
+    "name": "Twist Bangles",
+    "collection": "gold",
+    "type": "Bangles",
+    "price": 156000,
+    "photo": "twist-bangles.jpg",
+    "description": "Set of rope-twist bangles"
+  },
+  {
+    "id": "pear-pendant",
+    "name": "Pear Pendant",
+    "collection": "diamond",
+    "type": "Necklaces",
+    "price": 185000,
+    "photo": "pear-pendant.jpg",
+    "description": "Pear-cut centre, double halo"
+  },
+  {
+    "id": "halo-studs",
+    "name": "Halo Studs",
+    "collection": "diamond",
+    "type": "Earrings",
+    "price": 142000,
+    "photo": "halo-studs.jpg",
+    "description": "Round brilliants"
+  },
+  {
+    "id": "cushion-ring",
+    "name": "Cushion Ring",
+    "collection": "diamond",
+    "type": "Rings",
+    "price": 220000,
+    "photo": "cushion-ring.jpg",
+    "description": "Cushion halo, split band"
+  },
+  {
+    "id": "leaf-earrings",
+    "name": "Leaf Earrings",
+    "collection": "diamond",
+    "type": "Earrings",
+    "price": 168000,
+    "photo": "leaf-earrings.jpg",
+    "description": "Marquise-cut wreath"
+  },
+  {
+    "id": "emerald-collar",
+    "name": "Emerald Collar",
+    "collection": "diamond",
+    "type": "Necklaces",
+    "price": 540000,
+    "photo": "emerald-collar.jpg",
+    "description": "Diamonds with emerald drops"
+  },
+  {
+    "id": "heirloom-drop",
+    "name": "Heirloom Drop",
+    "collection": "diamond",
+    "type": "Necklaces",
+    "price": null,
+    "photo": "heirloom-drop.jpg",
+    "description": "One of a kind"
+  },
+  {
+    "id": "chandbali-silver",
+    "name": "Silver Chandbali",
+    "collection": "silver",
+    "type": "Earrings",
+    "price": 6800,
+    "photo": "chandbali-silver.jpg",
+    "description": "Filigree crescents"
+  },
+  {
+    "id": "cluster-hoops",
+    "name": "Ghungroo Hoops",
+    "collection": "silver",
+    "type": "Earrings",
+    "price": 5400,
+    "photo": "cluster-hoops.jpg",
+    "description": "Clustered silver beads"
+  },
+  {
+    "id": "beaded-rings",
+    "name": "Beaded Rings",
+    "collection": "silver",
+    "type": "Rings",
+    "price": 3200,
+    "photo": "beaded-rings.jpg",
+    "description": "Oxidised stacking set"
+  },
+  {
+    "id": "twin-bands",
+    "name": "Twin Bands",
+    "collection": "silver",
+    "type": "Rings",
+    "price": 4500,
+    "photo": "twin-bands.jpg",
+    "description": "Plain polished pair"
+  },
+  {
+    "id": "kundan-choker",
+    "name": "Kundan Choker",
+    "collection": "antique",
+    "type": "Necklaces",
+    "price": 275000,
+    "photo": "kundan-choker.jpg",
+    "description": "Polki, ruby and pearl"
+  },
+  {
+    "id": "bridal-set",
+    "name": "Bridal Set",
+    "collection": "antique",
+    "type": "Necklaces",
+    "price": 420000,
+    "photo": "bridal-set.jpg",
+    "description": "Necklace with chandbali"
+  },
+  {
+    "id": "ruby-bangles",
+    "name": "Ruby Bangles",
+    "collection": "antique",
+    "type": "Bangles",
+    "price": 134000,
+    "photo": "ruby-bangles.jpg",
+    "description": "Garnet-red stones, aged gold"
+  },
+  {
+    "id": "coral-jhumar",
+    "name": "Coral Jhumar",
+    "collection": "antique",
+    "type": "Earrings",
+    "price": 98000,
+    "photo": "coral-jhumar.jpg",
+    "description": "Coral beads, fish drops"
+  },
+  {
+    "id": "heritage-kada",
+    "name": "Heritage Kada",
+    "collection": "antique",
+    "type": "Bangles",
+    "price": 176000,
+    "photo": "heritage-kada.jpg",
+    "description": "Matte antique finish"
+  },
+  {
+    "id": "layered-mala",
+    "name": "Layered Mala",
+    "collection": "antique",
+    "type": "Necklaces",
+    "price": 238000,
+    "photo": "layered-mala.jpg",
+    "description": "Three strands, floral clasps"
+  }
+]

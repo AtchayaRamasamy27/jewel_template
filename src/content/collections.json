@@ -1,0 +1,26 @@
+[
+  {
+    "id": "gold",
+    "label": "Gold",
+    "cover": "temple-necklace.jpg",
+    "colors": { "bg": "#1f1303", "glow": "#74490a", "accent": "#f3c65f", "ink": "#fff6e3" }
+  },
+  {
+    "id": "diamond",
+    "label": "Diamond",
+    "cover": "pear-pendant.jpg",
+    "colors": { "bg": "#050d22", "glow": "#1d4289", "accent": "#cfe3ff", "ink": "#f3f7ff" }
+  },
+  {
+    "id": "silver",
+    "label": "Silver",
+    "cover": "chandbali-silver.jpg",
+    "colors": { "bg": "#14171b", "glow": "#505a66", "accent": "#e1e7ec", "ink": "#f7f9fa" }
+  },
+  {
+    "id": "antique",
+    "label": "Antique",
+    "cover": "kundan-choker.jpg",
+    "colors": { "bg": "#1e0508", "glow": "#741623", "accent": "#e6ad62", "ink": "#fdf1e4" }
+  }
+]
